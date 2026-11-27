@@ -38,24 +38,6 @@ authentication:
       multiline: true
       schema:
         type: string
-    - name: username
-      description: OpenSearch username for basic authentication.
-      example: "admin"
-      required: false
-      schema:
-        type: string
-    - name: password
-      description: OpenSearch password for basic authentication.
-      example: "StrongPassword123!"
-      required: false
-      schema:
-        type: string
-    - name: api_key
-      description: OpenSearch API key value. Pass either full header value or raw key.
-      example: "Rk9POkJBUg=="
-      required: false
-      schema:
-        type: string
     - name: verify
       description: Verify TLS certificates. Use false to disable verification.
       example: "true"

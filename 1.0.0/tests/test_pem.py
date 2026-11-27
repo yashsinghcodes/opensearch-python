@@ -107,6 +107,19 @@ class PemTests(unittest.TestCase):
         path = self.app._load_file_or_value(combined, "_combined.pem")
         ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT).load_cert_chain(path)
 
+    def test_removed_auth_fields_do_not_add_http_auth(self):
+        response = Mock(status_code=200, text="{}", headers={}, url="https://localhost:9200", ok=True)
+        response.json.return_value = {}
+        with patch.object(app_module.requests, "request", return_value=response) as send:
+            result = self.app.cluster_health(
+                base_url="https://localhost:9200",
+                username="unused-user", password="unused-password", api_key="unused-key",
+            )
+        self.assertTrue(result["success"])
+        self.assertNotIn("auth", send.call_args.kwargs)
+        self.assertNotIn("Authorization", send.call_args.kwargs["headers"])
+        self.assertIs(send.call_args.kwargs["verify"], True)
+
     def test_list_indices_passes_valid_mtls_files_with_verification_enabled(self):
         def request(**kwargs):
             self.assertEqual(kwargs["method"], "GET")

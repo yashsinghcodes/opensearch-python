@@ -167,10 +167,6 @@ class OpenSearch(AppBase):
 
         url = f"{base_url}{path}"
 
-        username = kwargs.get("username")
-        password = kwargs.get("password")
-        api_key = kwargs.get("api_key")
-
         cert_path = (
             self._load_file_or_value(client_cert, "_client_cert.pem")
             if client_cert
@@ -206,30 +202,14 @@ class OpenSearch(AppBase):
             timeout = 30
 
         parsed_body = self._parse_json_input(body)
-        request_headers = dict(headers or {})
-
-        if api_key and "Authorization" not in request_headers:
-            api_key = str(api_key).strip()
-            if api_key.startswith("ApiKey ") or api_key.startswith("Bearer "):
-                request_headers["Authorization"] = api_key
-            else:
-                request_headers["Authorization"] = f"ApiKey {api_key}"
-
-        auth_value = None
-        if username or password:
-            auth_value = (str(username or ""), str(password or ""))
-
         request_kwargs = {
             "method": method,
             "url": url,
-            "headers": request_headers,
+            "headers": dict(headers or {}),
             "params": params,
             "verify": verify_value,
             "timeout": timeout,
         }
-
-        if auth_value:
-            request_kwargs["auth"] = auth_value
 
         if cert_value:
             request_kwargs["cert"] = cert_value

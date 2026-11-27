@@ -1,21 +1,13 @@
 # OpenSearch
 
-OpenSearch Shuffle app with mTLS, basic auth, and API key support.
+OpenSearch Shuffle app with certificate-based mTLS authentication.
 
 ## Authentication
 
-Configure `base_url` and one of these authentication modes:
+Configure `base_url` and the mTLS credentials:
 
-1. mTLS
 - `client_cert`: client certificate (Shuffle file ID, local file path, or inline PEM).
 - `client_key`: client private key (Shuffle file ID, local file path, or inline PEM).
-
-2. Basic auth
-- `username`
-- `password`
-
-3. API key
-- `api_key` (raw key or full `ApiKey ...` header value)
 
 TLS options:
 
